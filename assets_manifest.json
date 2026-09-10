@@ -1,0 +1,29 @@
+[
+  {
+    "filename": "chestmnist.npz",
+    "bytes": 82802576,
+    "sha256": "12c11b8956805ea3151f0ce7b4e64e634d4f5fce87fe72b7e084ebe5a48d33df",
+    "url": "https://github.com/sa96376843/AKG-Net/releases/download/v1.0.0/chestmnist.npz",
+    "destination": "data/chestmnist.npz",
+    "md5": "02c8a6516a18b556561a56cbdd36c4a8",
+    "upstream_url": "https://zenodo.org/records/10519652/files/chestmnist.npz?download=1",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "filename": "pneumoniamnist.npz",
+    "bytes": 4170669,
+    "sha256": "e1792d3f03751cb101e99f19a63b3c1941436c988665f47853417b05be250cd8",
+    "url": "https://github.com/sa96376843/AKG-Net/releases/download/v1.0.0/pneumoniamnist.npz",
+    "destination": "data/pneumoniamnist.npz",
+    "md5": "28209eda62fecd6e6a2d98b1501bb15f",
+    "upstream_url": "https://zenodo.org/records/10519652/files/pneumoniamnist.npz?download=1",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "filename": "results-v1.0.0.zip",
+    "bytes": 50676452,
+    "sha256": "716232e9c36b01358d39234634e09375e59096e92dcd2350f0ae82bc2a212472",
+    "url": "https://github.com/sa96376843/AKG-Net/releases/download/v1.0.0/results-v1.0.0.zip",
+    "destination": ".downloads/results-v1.0.0.zip"
+  }
+]
