@@ -18,12 +18,5 @@
     "md5": "28209eda62fecd6e6a2d98b1501bb15f",
     "upstream_url": "https://zenodo.org/records/10519652/files/pneumoniamnist.npz?download=1",
     "license": "CC-BY-4.0"
-  },
-  {
-    "filename": "results-v1.0.0.zip",
-    "bytes": 50676452,
-    "sha256": "716232e9c36b01358d39234634e09375e59096e92dcd2350f0ae82bc2a212472",
-    "url": "https://github.com/sa96376843/AKG-Net/releases/download/v1.0.0/results-v1.0.0.zip",
-    "destination": ".downloads/results-v1.0.0.zip"
   }
 ]

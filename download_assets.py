@@ -1,10 +1,9 @@
-"""Download and verify the versioned data and original experiment artifacts."""
+"""Download and verify the required official input datasets."""
 import argparse
 import hashlib
 import json
 import shutil
 import urllib.request
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -20,8 +19,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--data-only', action='store_true')
     ap.add_argument('--source', choices=['github', 'zenodo'], default='github',
-                    help='Zenodo applies to datasets; results always use GitHub')
-    ap.add_argument('--local-assets', type=Path, help='Read all three release files from a local directory')
+                    help='Choose GitHub release mirrors or the official Zenodo datasets')
+    ap.add_argument('--local-assets', type=Path, help='Read the two dataset files from a local directory')
     ap.add_argument('--destination', type=Path, default=ROOT)
     args = ap.parse_args()
     dest = args.destination.resolve()
@@ -46,26 +45,6 @@ def main():
                 raise RuntimeError(f'Checksum mismatch: {temp}')
             temp.replace(target)
         print('Verified', target.name, flush=True)
-        if target.suffix == '.zip':
-            manifest = json.loads((ROOT / 'results_manifest.json').read_text())
-            with zipfile.ZipFile(target) as archive:
-                expected = {entry['path'] for entry in manifest}
-                if set(archive.namelist()) != expected:
-                    raise RuntimeError('Unexpected archive members')
-                for entry in manifest:
-                    output = (dest / entry['path']).resolve()
-                    if not output.is_relative_to(dest):
-                        raise RuntimeError('Archive path escapes destination')
-                    content = archive.read(entry['path'])
-                    if len(content) != entry['bytes'] or hashlib.sha256(content).hexdigest() != entry['sha256']:
-                        raise RuntimeError(f"Corrupt archive member: {entry['path']}")
-                    if output.exists():
-                        if sha256(output) == entry['sha256']:
-                            continue
-                        raise RuntimeError(f'{output} contains a different result; use another destination')
-                    output.parent.mkdir(parents=True, exist_ok=True)
-                    output.write_bytes(content)
-            print('Verified and extracted', len(manifest), 'result files', flush=True)
 
 if __name__ == '__main__':
     main()
